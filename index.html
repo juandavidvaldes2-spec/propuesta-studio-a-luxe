@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Comercial — Studio A Luxe × En Línea</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d48b;
+            --gold-dark: #a88a2e;
+            --teal: #7fd3c2;
+            --teal-dark: #5ec4ac;
+            --dark: #050508;
+            --dark-card: #0f0f18;
+            --dark-surface: #1a1a2e;
+            --text-light: #eeeef2;
+            --text-muted: #8888a0;
+            --cream: #fdf6ec;
+            --blush: #e8c4c4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== HERO / COVER ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #050508 0%, #0f0f18 40%, #1a1018 70%, #050508 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(127,211,194,0.06) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -20px); }
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--gold), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .hero-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .hero-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .hero-logos .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero-logos .logo-studio {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+
+        .hero-logos .logo-enlinea {
+            color: var(--teal);
+        }
+
+        .hero-logos .divider {
+            width: 1px;
+            height: 30px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .section-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider-line {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .divider-line hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+        }
+
+        /* ===== PROBLEM / OPPORTUNITY ===== */
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .opp-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .opp-card:hover {
+            border-color: rgba(201,168,76,0.2);
+            background: rgba(201,168,76,0.03);
+        }
+
+        .opp-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .opp-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .opp-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== PROCESS FLOW ===== */
+        .flow-section {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .flow-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .flow-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .flow-box.before {
+            border-color: rgba(255,100,100,0.15);
+        }
+
+        .flow-box.after {
+            border-color: rgba(127,211,194,0.15);
+        }
+
+        .flow-box h3 {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .flow-box.before h3 { color: #ff6b6b; }
+        .flow-box.after h3 { color: var(--teal); }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .flow-step .num {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .flow-box.before .num {
+            background: rgba(255,100,100,0.15);
+            color: #ff6b6b;
+        }
+
+        .flow-box.after .num {
+            background: rgba(127,211,194,0.15);
+            color: var(--teal);
+        }
+
+        /* ===== SERVICES ===== */
+        .services-list {
+            margin-top: 40px;
+        }
+
+        .service-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: rgba(201,168,76,0.15);
+        }
+
+        .service-number {
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .service-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 10px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            padding: 4px 14px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .service-item.automation .tag { background: rgba(201,168,76,0.15); color: var(--gold); }
+        .service-item.bot .tag { background: rgba(127,211,194,0.15); color: var(--teal); }
+        .service-item.tracking .tag { background: rgba(168,138,46,0.15); color: var(--gold-light); }
+
+        .desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-list li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '\2713';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ===== PRICING ===== */
+        .pricing-section {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, rgba(127,211,194,0.03) 100%);
+            border: 1px solid rgba(201,168,76,0.15);
+            border-radius: 24px;
+            padding: 50px 40px;
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #000;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .pricing-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-original {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin: 8px 0;
+        }
+
+        .pricing-current {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pricing-current small {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .pricing-period {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .pricing-savings {
+            display: inline-block;
+            background: rgba(201,168,76,0.15);
+            color: var(--gold);
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin: 24px 0;
+        }
+
+        .pricing-includes {
+            text-align: left;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .pricing-includes h4 {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-includes ul {
+            list-style: none;
+        }
+
+        .pricing-includes li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            padding: 6px 0 6px 22px;
+            position: relative;
+        }
+
+        .pricing-includes li::before {
+            content: '\2713';
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        .pricing-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            line-height: 1.5;
+            opacity: 0.7;
+        }
+
+        .pricing-monthly {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .pricing-monthly h4 {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .pricing-monthly p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .pricing-monthly .monthly-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--teal);
+            margin: 8px 0;
+        }
+
+        /* ===== PROCESS TIMELINE ===== */
+        .process-timeline {
+            margin-top: 40px;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 40px;
+            bottom: -30px;
+            width: 1px;
+            background: rgba(201,168,76,0.15);
+        }
+
+        .process-step:last-child::before { display: none; }
+
+        .step-marker {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(201,168,76,0.1);
+            border: 1px solid rgba(201,168,76,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        .step-content h4 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .days {
+            display: inline-block;
+            font-size: 0.72rem;
+            color: var(--gold);
+            background: rgba(201,168,76,0.1);
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            padding: 100px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--dark) 0%, #0f0f18 50%, var(--dark) 100%);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-text {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .footer p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--teal);
+            text-decoration: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .section { padding: 50px 20px; }
+            .opportunity-grid { grid-template-columns: 1fr; }
+            .flow-comparison { grid-template-columns: 1fr; }
+            .feature-list { grid-template-columns: 1fr; }
+            .pricing-section { padding: 50px 20px; }
+            .pricing-card { padding: 30px 20px; }
+            .pricing-current { font-size: 2.5rem; }
+            .hero { padding: 40px 20px; }
+            .service-item { padding: 24px; }
+            .hero-logos { flex-direction: column; gap: 10px; }
+            .hero-logos .divider { width: 30px; height: 1px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logos">
+                <span class="logo-text logo-studio">Studio A Luxe</span>
+                <div class="divider"></div>
+                <span class="logo-text logo-enlinea">EnL&iacute;nea Solutions</span>
+            </div>
+            <div class="hero-badge">Propuesta Comercial</div>
+            <h1 class="hero-title">
+                Automaticemos la operaci&oacute;n de<br><span>Studio A Luxe</span>
+            </h1>
+            <p class="hero-subtitle">
+                Una soluci&oacute;n integral para eliminar errores manuales, automatizar inventario, ventas y comisiones, y escalar el negocio sin perder el control.
+            </p>
+            <p class="hero-date">Marzo 2026 &middot; Preparado exclusivamente para Studio A Luxe</p>
+        </div>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== CONTEXTO ===== -->
+    <section class="section">
+        <span class="section-label">Contexto</span>
+        <h2 class="section-title">Conocemos tu operaci&oacute;n</h2>
+        <p class="section-text">
+            Studio A Luxe es un negocio de moda y accesorios con un modelo &uacute;nico: trabaja con m&uacute;ltiples proveedores en consignaci&oacute;n, maneja inventario rotativo y ofrece un sistema de abonos que fideliza a sus clientes. Anita es el coraz&oacute;n de la operaci&oacute;n &mdash; la &uacute;nica persona que se comunica con los clientes.
+        </p>
+        <p class="section-text">
+            Hoy, todo el proceso depende de 5+ grupos de WhatsApp, donde se coordina inventario, publicaciones, facturas, abonos y empaquetado de forma manual. Esto funciona, pero genera errores costosos &mdash; como pagar comisiones duplicadas &mdash; y limita cu&aacute;nto puede crecer el negocio sin que Anita se sature.
+        </p>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== OPORTUNIDADES ===== -->
+    <section class="section">
+        <span class="section-label">Oportunidades</span>
+        <h2 class="section-title">D&oacute;nde vemos el mayor impacto</h2>
+        <div class="opportunity-grid">
+            <div class="opp-card">
+                <div class="icon">&#9888;&#65039;</div>
+                <h3>Eliminar errores de comisiones</h3>
+                <p>Un sistema automatizado que calcule exactamente cu&aacute;nto se le debe a cada proveedor. Sin duplicados, sin olvidos, sin reclamos.</p>
+            </div>
+            <div class="opp-card">
+                <div class="icon">&#128203;</div>
+                <h3>Inventario centralizado</h3>
+                <p>Un solo lugar donde se ve qu&eacute; lleg&oacute;, de qui&eacute;n es, a cu&aacute;nto se vende y cu&aacute;l es su estado (disponible, apartado, vendido, entregado).</p>
+            </div>
+            <div class="opp-card">
+                <div class="icon">&#128176;</div>
+                <h3>Rastreo perfecto de abonos</h3>
+                <p>Saber exactamente cu&aacute;nto ha abonado cada cliente, cu&aacute;nto falta, y tener las facturas y saldos generados autom&aacute;ticamente.</p>
+            </div>
+            <div class="opp-card">
+                <div class="icon">&#128640;</div>
+                <h3>Escalar sin saturarse</h3>
+                <p>Que Anita pueda manejar m&aacute;s clientes, m&aacute;s proveedores y m&aacute;s productos sin que la operaci&oacute;n manual sea el cuello de botella.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== ANTES vs DESPUES ===== -->
+    <section class="flow-section">
+        <span class="section-label">Transformaci&oacute;n</span>
+        <h2 class="section-title">Antes vs. Despu&eacute;s</h2>
+        <p class="section-text">As&iacute; se ve la operaci&oacute;n hoy versus c&oacute;mo se ver&aacute; con la automatizaci&oacute;n.</p>
+
+        <div class="flow-comparison">
+            <div class="flow-box before">
+                <h3>&#10060; Hoy (Manual)</h3>
+                <div class="flow-step"><span class="num">1</span><span>Yasmanis toma fotos y las sube al grupo de WhatsApp</span></div>
+                <div class="flow-step"><span class="num">2</span><span>Anita revisa, aprueba precios y copia a otro grupo</span></div>
+                <div class="flow-step"><span class="num">3</span><span>Marvin lee el grupo y mete a la plataforma manualmente</span></div>
+                <div class="flow-step"><span class="num">4</span><span>Anita copia datos de venta a otro grupo para facturaci&oacute;n</span></div>
+                <div class="flow-step"><span class="num">5</span><span>Marvin factura y manda foto del saldo de vuelta</span></div>
+                <div class="flow-step"><span class="num">6</span><span>Anita reenv&iacute;a al cliente y copia a grupo de paquetes</span></div>
+                <div class="flow-step"><span class="num">7</span><span>Comisiones se calculan a mano &rarr; errores frecuentes</span></div>
+            </div>
+            <div class="flow-box after">
+                <h3>&#9989; Despu&eacute;s (Automatizado)</h3>
+                <div class="flow-step"><span class="num">1</span><span>Se registra el producto en un formulario r&aacute;pido con foto y datos</span></div>
+                <div class="flow-step"><span class="num">2</span><span>El sistema calcula precios y lo marca como disponible</span></div>
+                <div class="flow-step"><span class="num">3</span><span>Anita aprueba con un clic y se publica autom&aacute;ticamente</span></div>
+                <div class="flow-step"><span class="num">4</span><span>Al registrar una venta, la factura y saldo se generan solos</span></div>
+                <div class="flow-step"><span class="num">5</span><span>El equipo de empaque recibe notificaci&oacute;n autom&aacute;tica</span></div>
+                <div class="flow-step"><span class="num">6</span><span>Comisiones se calculan al instante &rarr; cero errores</span></div>
+                <div class="flow-step"><span class="num">7</span><span>Anita tiene un dashboard con todo en tiempo real</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== SERVICIOS ===== -->
+    <section class="section">
+        <span class="section-label">Soluci&oacute;n</span>
+        <h2 class="section-title">Qu&eacute; vamos a implementar</h2>
+
+        <div class="services-list">
+            <!-- AUTOMATIZACION OPERATIVA -->
+            <div class="service-item automation">
+                <span class="service-number">01</span>
+                <h3>
+                    Automatizaci&oacute;n Operativa con n8n
+                    <span class="tag">Automatizaci&oacute;n</span>
+                </h3>
+                <p class="desc">
+                    Flujos de trabajo inteligentes que conectan todo el proceso: desde que llega la mercanc&iacute;a hasta que se entrega al cliente. Todo pasa por un sistema centralizado que elimina la necesidad de copiar datos entre grupos de WhatsApp.
+                </p>
+                <ul class="feature-list">
+                    <li>Registro de inventario con formulario r&aacute;pido</li>
+                    <li>Asignaci&oacute;n autom&aacute;tica de c&oacute;digos por proveedor</li>
+                    <li>Notificaciones autom&aacute;ticas al equipo de empaque</li>
+                    <li>Alertas cuando un cliente completa su pago</li>
+                    <li>C&aacute;lculo autom&aacute;tico de comisiones por proveedor</li>
+                    <li>Historial completo de movimientos por producto</li>
+                    <li>Reportes semanales autom&aacute;ticos de ventas</li>
+                    <li>Integraci&oacute;n con Google Sheets como base de datos</li>
+                </ul>
+            </div>
+
+            <!-- RASTREO DE VENTAS -->
+            <div class="service-item tracking">
+                <span class="service-number">02</span>
+                <h3>
+                    Sistema de Ventas y Abonos
+                    <span class="tag">Rastreo</span>
+                </h3>
+                <p class="desc">
+                    Un sistema que registra cada venta, cada abono y cada saldo pendiente. Genera facturas autom&aacute;ticas y lleva el control exacto de lo que cada cliente debe &mdash; sin que Anita tenga que calcularlo manualmente.
+                </p>
+                <ul class="feature-list">
+                    <li>Registro de ventas con c&oacute;digo de producto</li>
+                    <li>Seguimiento de abonos parciales por cliente</li>
+                    <li>Generaci&oacute;n autom&aacute;tica de saldos</li>
+                    <li>Clasificaci&oacute;n cliente nuevo (N) vs recurrente (R)</li>
+                    <li>Historial completo por cliente</li>
+                    <li>Alertas de pagos completados</li>
+                    <li>Reporte de cuentas por cobrar</li>
+                    <li>Exportable a Excel en cualquier momento</li>
+                </ul>
+            </div>
+
+            <!-- BOT -->
+            <div class="service-item bot">
+                <span class="service-number">03</span>
+                <h3>
+                    Asistente Virtual para Clientes
+                    <span class="tag">Chatbot</span>
+                </h3>
+                <p class="desc">
+                    Un bot inteligente en Instagram y WhatsApp que responde preguntas frecuentes, muestra productos disponibles con precios y permite a los clientes reservar con su abono &mdash; todo sin que Anita tenga que responder cada mensaje personalmente.
+                </p>
+                <ul class="feature-list">
+                    <li>Respuesta autom&aacute;tica 24/7 en Instagram y WhatsApp</li>
+                    <li>Cat&aacute;logo de productos disponibles con precios</li>
+                    <li>Proceso de reserva guiado por el bot</li>
+                    <li>Derivaci&oacute;n a Anita para casos especiales</li>
+                    <li>Respuestas personalizadas con el tono de la marca</li>
+                    <li>Respuesta autom&aacute;tica a comentarios en posts</li>
+                    <li>Notificaciones de nuevos interesados</li>
+                    <li>Seguimiento autom&aacute;tico a clientes con saldo pendiente</li>
+                </ul>
+                <p style="margin-top:16px; font-size:0.82rem; color:var(--text-muted); border-top:1px solid rgba(255,255,255,0.06); padding-top:14px;">
+                    * La plataforma del chatbot (uChat o similar) tiene un costo desde <strong style="color:var(--text-light);">$25 USD/mes</strong> que corre directamente por cuenta del cliente.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing-section">
+        <span class="section-label">Inversi&oacute;n</span>
+        <h2 class="section-title">Tu inversi&oacute;n para transformar la operaci&oacute;n</h2>
+
+        <div class="pricing-card">
+            <div class="pricing-badge">Propuesta Especial</div>
+
+            <p class="pricing-label">Valor regular de estos servicios</p>
+            <p class="pricing-original">$1,500 USD</p>
+
+            <p class="pricing-label" style="margin-top: 20px;">Tu inversi&oacute;n hoy</p>
+            <p class="pricing-current">$750 <small>USD</small></p>
+            <p class="pricing-period">Pago &uacute;nico por implementaci&oacute;n completa</p>
+
+            <div class="pricing-savings">Ahorras $750 USD &mdash; 50% de descuento</div>
+
+            <div class="pricing-includes">
+                <h4>Esto incluye</h4>
+                <ul>
+                    <li>Dise&ntilde;o y construcci&oacute;n de todos los flujos de automatizaci&oacute;n</li>
+                    <li>Sistema de inventario centralizado con Google Sheets</li>
+                    <li>Sistema de ventas, abonos y saldos autom&aacute;ticos</li>
+                    <li>Calculadora autom&aacute;tica de comisiones por proveedor</li>
+                    <li>Configuraci&oacute;n del chatbot con cat&aacute;logo y precios</li>
+                    <li>Integraci&oacute;n con Instagram y WhatsApp</li>
+                    <li>Capacitaci&oacute;n para Anita y su equipo</li>
+                    <li>Soporte durante el primer mes post-lanzamiento</li>
+                </ul>
+            </div>
+
+            <div class="pricing-monthly">
+                <h4>Mantenimiento mensual (opcional)</h4>
+                <p class="monthly-price">$150 <small>USD/mes</small></p>
+                <p>Incluye ajustes, soporte t&eacute;cnico, nuevos flujos seg&uacute;n necesidad y optimizaci&oacute;n continua de las automatizaciones.</p>
+            </div>
+
+            <p class="pricing-note">
+                * Los costos de herramientas externas (plataforma de chatbot ~$25/mes, n8n hosting si aplica) corren por cuenta del cliente.
+            </p>
+        </div>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== PROCESO ===== -->
+    <section class="section">
+        <span class="section-label">Proceso</span>
+        <h2 class="section-title">C&oacute;mo lo hacemos realidad</h2>
+        <p class="section-text">
+            Un proceso claro para que Studio A Luxe empiece a operar de forma automatizada en 2&ndash;3 semanas.
+        </p>
+
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-marker">1</div>
+                <div class="step-content">
+                    <h4>Mapeo completo de la operaci&oacute;n</h4>
+                    <p>Documentamos cada paso del proceso actual: inventario, publicaciones, ventas, abonos, empaque y comisiones. Identificamos exactamente qu&eacute; se automatiza.</p>
+                    <span class="days">D&iacute;a 1&ndash;3</span>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-marker">2</div>
+                <div class="step-content">
+                    <h4>Construcci&oacute;n de flujos de automatizaci&oacute;n</h4>
+                    <p>Creamos los flujos en n8n: registro de inventario, rastreo de ventas/abonos, c&aacute;lculo de comisiones y notificaciones al equipo.</p>
+                    <span class="days">D&iacute;a 4&ndash;10</span>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-marker">3</div>
+                <div class="step-content">
+                    <h4>Configuraci&oacute;n del chatbot</h4>
+                    <p>Entrenamos el bot con el cat&aacute;logo, precios, tono de marca y proceso de reserva/abono. Lo conectamos a Instagram y WhatsApp.</p>
+                    <span class="days">D&iacute;a 8&ndash;12</span>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-marker">4</div>
+                <div class="step-content">
+                    <h4>Pruebas con el equipo</h4>
+                    <p>Probamos todo el flujo con Anita, Yasmanis y Marvin. Ajustamos lo que haga falta hasta que todo funcione perfecto.</p>
+                    <span class="days">D&iacute;a 13&ndash;16</span>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-marker">5</div>
+                <div class="step-content">
+                    <h4>Lanzamiento + capacitaci&oacute;n</h4>
+                    <p>Activamos todo en producci&oacute;n, capacitamos al equipo y acompa&ntilde;amos la primera semana de operaci&oacute;n real.</p>
+                    <span class="days">D&iacute;a 17&ndash;21</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-line"><hr></div>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title" style="font-family: 'Playfair Display', serif;">
+                Listos para transformar<br>Studio A Luxe
+            </h2>
+            <p class="cta-text">
+                Menos errores. Menos WhatsApp. M&aacute;s control. M&aacute;s crecimiento.
+            </p>
+            <div style="margin-top: 30px;">
+                <div style="display: inline-flex; flex-direction: column; gap: 6px; align-items: center; margin-bottom: 16px;">
+                    <div style="width: 44px; height: 10px; background: rgba(238,238,242,0.9); border-radius: 2px;"></div>
+                    <div style="width: 44px; height: 10px; background: #7fd3c2; border-radius: 2px;"></div>
+                    <div style="width: 44px; height: 10px; background: rgba(238,238,242,0.9); border-radius: 2px;"></div>
+                </div>
+                <br>
+                <a href="https://enlineasolutions.com/" style="color: var(--teal); text-decoration: none; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px;">www.enlineasolutions.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <p>Esta propuesta fue preparada exclusivamente para <strong>Studio A Luxe</strong> por <a href="https://enlineasolutions.com/">En Linea Solutions</a></p>
+        <p style="margin-top: 8px; opacity: 0.5;">V&aacute;lida por 15 d&iacute;as a partir de la fecha de emisi&oacute;n &middot; Marzo 2026</p>
+    </div>
+
+</body>
+</html>
